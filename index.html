@@ -1,0 +1,46 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>استوديو الأخبار</title>
+<meta name="claude:search" content="استوديو لتصميم كروت الأخبار بقوالب ثابتة: تختار قالب أو ترفع قالبك وتحدد أماكن النص والصورة، تغيّر الخط، وتنزّل مقاس البوست ومقاس سناب. News card maker.">
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@200..900&family=Tajawal:wght@300;400;500;700;800;900&family=Almarai:wght@300;400;700;800&family=Changa:wght@200..800&family=Noto+Kufi+Arabic:wght@100..900&family=IBM+Plex+Sans+Arabic:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<header><h1>استوديو الأخبار</h1><button id="new">+ قالب جديد</button><button id="exp">تصدير القالب</button><label class="btn">استيراد قالب<input type="file" id="imp" accept=".json" hidden></label><button id="del">حذف القالب</button></header>
+<h2>قوالب جاهزة</h2><div class="list" id="ready"></div><h2 id="mh" hidden>قوالبي</h2><div class="list" id="list"></div>
+<main id="work"><div class="col"><section id="ai" hidden><h3>المحرر الذكي</h3>
+<label>الخبر الخام<textarea id="raw" rows="4" placeholder="الزق الخبر هنا"></textarea></label>
+<div class="r"><button class="main" id="write">صيغلي الخبر</button><button id="proof">دقق النص</button><button id="stop" hidden>إيقاف</button></div>
+<label>دوّر على خبر<input type="text" id="topic" value="أخبار المصريين والجاليات العربية في أوروبا"></label><button id="find">هات آخر الأخبار</button>
+<small id="am" aria-live="polite"></small><div id="news" class="col"></div>
+<label>الكابشن والهاشتاجات<textarea id="cap" rows="3"></textarea></label><button id="copy">نسخ الكابشن</button></section><section><h3>محتوى التصميم</h3>
+<label>الصورة<input type="file" id="file" accept="image/*"></label>
+<div class="r"><label>تكبير<input type="range" id="z" min="1" max="3" step=".01" value="1"></label><label>يمين وشمال<input type="range" id="x" min="0" max="1" step=".01" value=".5"></label><label>فوق وتحت<input type="range" id="y" min="0" max="1" step=".01" value=".5"></label></div>
+<label>العنوان <small id="hn"></small><input type="text" id="h"></label>
+<label>العنوان الفرعي <small id="sn"></small><input type="text" id="s"></label>
+<label>نص الخبر <small id="bn"></small><textarea id="b" rows="6"></textarea></label>
+<div class="r"><label>الخط<select id="font"></select></label><label>رفع خط من جهازك<input type="file" id="ff" accept=".ttf,.otf,.woff,.woff2"></label></div>
+<div class="r"><label>وزن العنوان<select id="hw"></select></label><label>وزن الفرعي<select id="sw"></select></label><label>وزن النص<select id="bw"></select></label></div>
+<label>حجم الخط <input type="range" id="fs" min=".7" max="1.3" step=".05" value="1"></label>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="arc" style="flex:none;width:auto"><span>كتابة «صورة أرشيفية»</span></label>
+</section><section><h3>أرشيف الأخبار</h3><button id="keep">حفظ الخبر الحالي</button><small id="km" aria-live="polite">الأرشيف بيحفظ النص والقالب والتعديلات، من غير الصورة.</small><div id="arch" class="col"></div></section></div><section id="pv">
+<div class="r"><button id="un">تراجع</button><button id="re">إعادة</button></div>
+<div class="r"><button id="t0" class="on">مقاس البوست</button><button id="t1">مقاس سناب</button><button id="t2">مربع</button><button id="t3">عرضي</button></div>
+<label style="display:flex;align-items:center;gap:8px"><input type="checkbox" id="safe" style="flex:none;width:auto"><span>إظهار المنطقة الآمنة لسناب</span></label><small id="warn" style="color:#c47a00"></small>
+<canvas id="cv" style="touch-action:none;cursor:move"></canvas>
+<small>تعديل يدوي: دوس على أي عنصر واسحبه، أو اختاره من القايمة.</small>
+<label>العنصر<select id="el"></select></label>
+<div class="r"><label>العرض / الحجم<input type="range" id="ew" min=".2" max="2.5" step=".05"></label><label id="ehl">الارتفاع<input type="range" id="eh" min=".2" max="2.5" step=".05"></label></div>
+<div class="r"><button id="er">يمين</button><button id="el2">شمال</button><button id="ex">إخفاء</button><button id="e0">رجّع العنصر</button><button id="e9">رجّع القالب</button></div>
+<div class="r"><button class="main" id="dl">تنزيل المقاس ده</button><button id="all">تنزيل كل المقاسات</button></div>
+<small id="msg" aria-live="polite"></small><img id="oi" hidden alt="اضغط مطولاً للحفظ">
+</section></main>
+<main id="edit" hidden><section>
+<label>اسم القالب<input type="text" id="en"></label>
+<label>صورة القالب من غير أي نص (PNG أو JPG)<input type="file" id="ei" accept="image/*"></label>
+<small>اختار العنصر، وبعدين اسحب على القالب عشان ترسم مكانه.</small>
+<div class="r" id="zb"></div>
+<div class="r"><label>لون النص<input type="color" id="ec" value="#ffffff"></label><label>المحاذاة<select id="ea"><option value="center">وسط</option><option value="right">يمين</option><option value="left">شمال</option></select></label></div>
+<div class="r"><button class="main" id="save">حفظ القالب</button><button id="cancel">إلغاء</button></div><small id="em" aria-live="polite"></small>
+</section><section><canvas id="ed" width="600" height="600"></canvas></section></main>
+<script src="assets/images.js"></script>
+<script src="script.js"></script></body></html>
+
